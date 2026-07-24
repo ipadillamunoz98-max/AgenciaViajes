@@ -2,12 +2,18 @@
 
 include("conexion.php");
 
-$sql = "SELECT hotel.nombre, COUNT(reserva.id_reserva) AS total_reservas
-        FROM hotel
-        INNER JOIN reserva
-        ON hotel.id_hotel = reserva.id_hotel
-        GROUP BY hotel.nombre
-        HAVING COUNT(reserva.id_reserva) > 2";
+$sql = 
+"   SELECT
+        h.id_hotel,
+        h.nombre,
+        COUNT(r.id_reserva) AS total_reservas
+    FROM hotel AS h
+    INNER JOIN reserva AS r
+        ON r.id_hotel = h.id_hotel
+    GROUP BY h.id_hotel, h.nombre
+    HAVING total_reservas > 2
+    ORDER BY total_reservas DESC
+";
 
 $resultado = mysqli_query($conexion, $sql);
 
