@@ -201,7 +201,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         <section class="search-container">
 
-            <h2>Filtro de búsqueda de viaje</h2>
+            <h2>Filtro de búsqueda de vuelos y paquetes turísticos</h2>
+            <p>Busca vuelos y paquetes turísticos según el destino y la fecha de viaje.</p>
 
             <form action="index.php" method="post">
                 <label for="ciudad">Ciudad</label>
